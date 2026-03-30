@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Уровень моей воспитанности (Методика М.И. Шиловой)</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --bg: #f4f7f9;
+            --text: #2c3e50;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        h1 { font-size: 24px; margin-bottom: 10px; }
+        .instruction { opacity: 0.9; font-size: 15px; max-width: 500px; margin: 0 auto; }
+
+        .block {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border-left: 6px solid var(--primary);
+        }
+
+        .block-title {
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .question { margin-bottom: 25px; }
+        .question-text { font-weight: 600; margin-bottom: 12px; display: block; }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 2px solid #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option-label:hover { background: #eef2f7; border-color: #d1d8e0; }
+
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            min-width: 20px; /* Фикс для мобильных */
+            min-height: 20px; /* Фикс для мобильных */
+            flex-shrink: 0; /* Запрет на превращение в овал */
+            border: 2px solid #bdc3c7;
+            border-radius: 50%;
+            margin-right: 12px;
+            margin-top: 3px;
+            position: relative;
+            outline: none;
+            background: white;
+            cursor: pointer;
+        }
+
+        input[type="radio"]:checked {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .option-label.active { border-color: var(--primary); background: #ebf5fb; }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        button:hover { background: #27ae60; transform: translateY(-2px); }
+
+        #results {
+            display: none;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .res-card { background: #f8f9fa; padding: 15px; border-radius: 10px; border: 1px solid #eee; }
+        .res-card span { display: block; font-size: 12px; color: #7f8c8d; }
+        .res-card b { font-size: 20px; color: var(--primary); }
+
+        .final-score { font-size: 40px; font-weight: 800; margin: 10px 0; }
+        .final-level { font-size: 20px; font-weight: 700; padding: 8px 20px; border-radius: 50px; display: inline-block; }
+
+        @media (max-width: 600px) {
+            header { padding: 30px 15px; }
+            .block { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Тест: Уровень моей воспитанности (Методика М.И. Шиловой)</h1>
+        <p class="instruction">Прочитай утверждения и выбери вариант от 0 до 3, который лучше всего подходит тебе.</p>
+    </header>
+
+    <form id="testForm">
+        <div class="block">
+            <div class="block-title">Блок 1. Патриотизм</div>
+            <div class="question">
+                <span class="question-text">1. Отношение к родной природе</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q1" value="3" required> 3 — Люблю и берегу, призываю других.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="2"> 2 — Люблю и берегу природу.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="1"> 1 — Участвую только вместе с учителем.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="0"> 0 — Не ценю и не берегу.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">2. Гордость за свою страну</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q2" value="3"> 3 — Горжусь и рассказываю другим.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="2"> 2 — Интересуюсь историей страны.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="1"> 1 — Знакомлюсь только по просьбе взрослых.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="0"> 0 — Не интересуюсь прошлым.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">3. Полезные дела для края</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q3" value="3"> 3 — Сам нахожу дела и организую других.</label>
+                    <label class="option-label"><input type="radio" name="q3" value="2"> 2 — Сам нахожу и делаю полезные дела.</label>
+                    <label class="option-label"><input type="radio" name="q3" value="1"> 1 — Участвую только при поддержке учителей.</label>
+                    <label class="option-label"><input type="radio" name="q3" value="0"> 0 — Не принимаю участия.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">4. Забота о своей школе</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q4" value="3"> 3 — Участвую в делах и привлекаю других.</label>
+                    <label class="option-label"><input type="radio" name="q4" value="2"> 2 — Горжусь школой, участвую в делах.</label>
+                    <label class="option-label"><input type="radio" name="q4" value="1"> 1 — Участвую, только если просят.</label>
+                    <label class="option-label"><input type="radio" name="q4" value="0"> 0 — Не участвую и не горжусь.</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <div class="block-title">Блок 2. Любознательность</div>
+            <div class="question">
+                <span class="question-text">5. Познавательная активность</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q5" value="3" required> 3 — Много читаю, обсуждаю с друзьями.</label>
+                    <label class="option-label"><input type="radio" name="q5" value="2"> 2 — Сам много читаю.</label>
+                    <label class="option-label"><input type="radio" name="q5" value="1"> 1 — Читаю только по просьбе взрослых.</label>
+                    <label class="option-label"><input type="radio" name="q5" value="0"> 0 — Читаю мало, не реагирую на просьбы.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">6. Учеба и способности</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q6" value="3"> 3 — Стремлюсь учиться лучше и помогаю другим.</label>
+                    <label class="option-label"><input type="radio" name="q6" value="2"> 2 — Стремлюсь учиться как можно лучше.</label>
+                    <label class="option-label"><input type="radio" name="q6" value="1"> 1 — Учусь хорошо только под контролем.</label>
+                    <label class="option-label"><input type="radio" name="q6" value="0"> 0 — Плохо учусь даже под контролем.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">7. Саморазвитие</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q7" value="3"> 3 — Есть полезное хобби, привлекаю друзей.</label>
+                    <label class="option-label"><input type="radio" name="q7" value="2"> 2 — Есть любимое полезное увлечение.</label>
+                    <label class="option-label"><input type="radio" name="q7" value="1"> 1 — Нет хобби, участвую только по просьбе.</label>
+                    <label class="option-label"><input type="radio" name="q7" value="0"> 0 — Ни в чем не участвую.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">8. Организованность</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q8" value="3"> 3 — Делаю всё аккуратно, помогаю товарищам.</label>
+                    <label class="option-label"><input type="radio" name="q8" value="2"> 2 — Выполняю задания внимательно и аккуратно.</label>
+                    <label class="option-label"><input type="radio" name="q8" value="1"> 1 — Выполняю задания только под контролем.</label>
+                    <label class="option-label"><input type="radio" name="q8" value="0"> 0 — Отвлекаюсь, задания не выполняю.</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <div class="block-title">Блок 3. Трудолюбие</div>
+            <div class="question">
+                <span class="question-text">9. Инициатива в труде</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q9" value="3" required> 3 — Нахожу дела и организую друзей.</label>
+                    <label class="option-label"><input type="radio" name="q9" value="2"> 2 — Нахожу дела и делаю с интересом.</label>
+                    <label class="option-label"><input type="radio" name="q9" value="1"> 1 — Участвую только в чужих делах.</label>
+                    <label class="option-label"><input type="radio" name="q9" value="0"> 0 — Не участвую, инициативы нет.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">10. Самостоятельность</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q10" value="3"> 3 — Тружусь без контроля, побуждаю друзей.</label>
+                    <label class="option-label"><input type="radio" name="q10" value="2"> 2 — Сам хорошо тружусь, к другим равнодушен.</label>
+                    <label class="option-label"><input type="radio" name="q10" value="1"> 1 — Тружусь только под присмотром.</label>
+                    <label class="option-label"><input type="radio" name="q10" value="0"> 0 — В труде участия не принимаю.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">11. Бережливость</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q11" value="3"> 3 — Берегу вещи и слежу за другими.</label>
+                    <label class="option-label"><input type="radio" name="q11" value="2"> 2 — Берегу личное и общественное имущество.</label>
+                    <label class="option-label"><input type="radio" name="q11" value="1"> 1 — Бережлив только под контролем.</label>
+                    <label class="option-label"><input type="radio" name="q11" value="0"> 0 — Небережлив, могу испортить вещи.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">12. Значение труда</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q12" value="3"> 3 — Понимаю важность, нахожу работу, помогаю.</label>
+                    <label class="option-label"><input type="radio" name="q12" value="2"> 2 — Понимаю значение, нахожу работу по силам.</label>
+                    <label class="option-label"><input type="radio" name="q12" value="1"> 1 — Работаю только под руководством.</label>
+                    <label class="option-label"><input type="radio" name="q12" value="0"> 0 — Не люблю и не умею трудиться.</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <div class="block-title">Блок 4. Доброта</div>
+            <div class="question">
+                <span class="question-text">13. Отношение к старшим</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q13" value="3" required> 3 — Уважаю старших и не даю грубить другим.</label>
+                    <label class="option-label"><input type="radio" name="q13" value="2"> 2 — Уважаю старших.</label>
+                    <label class="option-label"><input type="radio" name="q13" value="1"> 1 — Не всегда уважителен, нужны замечания.</label>
+                    <label class="option-label"><input type="radio" name="q13" value="0"> 0 — Не уважаю старших, грублю.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">14. Отношение к сверстникам</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q14" value="3"> 3 — Отзывчив, дружелюбен, осуждаю грубость.</label>
+                    <label class="option-label"><input type="radio" name="q14" value="2"> 2 — Отзывчив к друзьям и сверстникам.</label>
+                    <label class="option-label"><input type="radio" name="q14" value="1"> 1 — Дружелюбен только по просьбе.</label>
+                    <label class="option-label"><input type="radio" name="q14" value="0"> 0 — Груб и эгоистичен.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">15. Милосердие</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q15" value="3"> 3 — Помогаю слабым, призываю к этому других.</label>
+                    <label class="option-label"><input type="radio" name="q15" value="2"> 2 — Сочувствую и помогаю слабым.</label>
+                    <label class="option-label"><input type="radio" name="q15" value="1"> 1 — Помогаю только по поручению.</label>
+                    <label class="option-label"><input type="radio" name="q15" value="0"> 0 — Неотзывчив, иногда жесток.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">16. Честность</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q16" value="3"> 3 — Честен со всеми, не терплю лжи.</label>
+                    <label class="option-label"><input type="radio" name="q16" value="2"> 2 — Честен с товарищами и взрослыми.</label>
+                    <label class="option-label"><input type="radio" name="q16" value="1"> 1 — Не всегда честен.</label>
+                    <label class="option-label"><input type="radio" name="q16" value="0"> 0 — Нечестен.</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="block">
+            <div class="block-title">Блок 5. Самодисциплина</div>
+            <div class="question">
+                <span class="question-text">17. Самообладание и воля</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q17" value="3" required> 3 — Проявляю волю, помогаю другим.</label>
+                    <label class="option-label"><input type="radio" name="q17" value="2"> 2 — Проявляю волю, стараюсь развивать.</label>
+                    <label class="option-label"><input type="radio" name="q17" value="1"> 1 — Развиваю волю только по указке.</label>
+                    <label class="option-label"><input type="radio" name="q17" value="0"> 0 — Волей не обладаю.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">18. Культура поведения</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q18" value="3"> 3 — Сам соблюдаю и требую от других.</label>
+                    <label class="option-label"><input type="radio" name="q18" value="2"> 2 — Добровольно соблюдаю правила.</label>
+                    <label class="option-label"><input type="radio" name="q18" value="1"> 1 — Соблюдаю только под контролем.</label>
+                    <label class="option-label"><input type="radio" name="q18" value="0"> 0 — Правила не соблюдаю.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">19. Пунктуальность</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q19" value="3"> 3 — Делаю всё вовремя, требую от других.</label>
+                    <label class="option-label"><input type="radio" name="q19" value="2"> 2 — Своевременно делаю свои дела.</label>
+                    <label class="option-label"><input type="radio" name="q19" value="1"> 1 — Нужен контроль, чтобы успеть.</label>
+                    <label class="option-label"><input type="radio" name="q19" value="0"> 0 — Дела не заканчиваю.</label>
+                </div>
+            </div>
+            <div class="question">
+                <span class="question-text">20. Требовательность к себе</span>
+                <div class="options">
+                    <label class="option-label"><input type="radio" name="q20" value="3"> 3 — Требователен к себе и друзьям.</label>
+                    <label class="option-label"><input type="radio" name="q20" value="2"> 2 — Требователен к себе, стремлюсь к лучшему.</label>
+                    <label class="option-label"><input type="radio" name="q20" value="1"> 1 — Не всегда требователен.</label>
+                    <label class="option-label"><input type="radio" name="q20" value="0"> 0 — К себе не требователен.</label>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" onclick="getResult()">Показать результат</button>
+    </form>
+
+    <div id="results">
+        <h2>Твои результаты</h2>
+        <div class="result-grid" id="blockScores"></div>
+        <div class="final-score" id="totalAvg">0.0</div>
+        <div class="final-level" id="levelName">-</div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            this.closest('.options').querySelectorAll('.option-label').forEach(l => l.classList.remove('active'));
+            this.closest('.option-label').classList.add('active');
+        });
+    });
+
+    function getResult() {
+        const form = document.getElementById('testForm');
+        const data = new FormData(form);
+        if (Array.from(data.keys()).length < 20) {
+            alert("Нужно ответить на все 20 вопросов!");
+            return;
+        }
+
+        let scores = [];
+        for(let i=1; i<=20; i++) scores.push(parseInt(data.get('q'+i)));
+
+        const blocks = [
+            { name: "Патриотизм", val: scores.slice(0,4).reduce((a,b)=>a+b,0)/4 },
+            { name: "Любознательность", val: scores.slice(4,8).reduce((a,b)=>a+b,0)/4 },
+            { name: "Трудолюбие", val: scores.slice(8,12).reduce((a,b)=>a+b,0)/4 },
+            { name: "Доброта", val: scores.slice(12,16).reduce((a,b)=>a+b,0)/4 },
+            { name: "Дисциплина", val: scores.slice(16,20).reduce((a,b)=>a+b,0)/4 }
+        ];
+
+        let total = (scores.reduce((a,b)=>a+b,0)/20).toFixed(1);
+        
+        let html = "";
+        blocks.forEach(b => {
+            html += `<div class="res-card"><span>${b.name}</span><b>${b.val.toFixed(1)}</b></div>`;
+        });
+        document.getElementById('blockScores').innerHTML = html;
+
+        let level = "", color = "", bg = "";
+        if(total >= 2.6) { level = "Высокий уровень"; color = "#27ae60"; bg = "#eafaf1"; }
+        else if(total >= 2.0) { level = "Средний уровень"; color = "#f39c12"; bg = "#fef9e7"; }
+        else if(total >= 1.1) { level = "Ниже среднего"; color = "#e67e22"; bg = "#fdf2e9"; }
+        else { level = "Низкий уровень"; color = "#c0392b"; bg = "#fdeded"; }
+
+        const lvlEl = document.getElementById('levelName');
+        document.getElementById('totalAvg').innerText = total;
+        document.getElementById('totalAvg').style.color = color;
+        lvlEl.innerText = level;
+        lvlEl.style.color = color;
+        lvlEl.style.backgroundColor = bg;
+
+        const resDiv = document.getElementById('results');
+        resDiv.style.display = "block";
+        resDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
